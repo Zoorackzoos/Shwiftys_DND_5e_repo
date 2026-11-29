@@ -1,6 +1,4 @@
 Here's the PyInstaller command targeting that output folder:
-burger
-
 
 ```powershell
 cd "C:\Users\dunca\Desktop\code_files\0 perssonal\python_projects\shwifty_dnd_repo\src"
