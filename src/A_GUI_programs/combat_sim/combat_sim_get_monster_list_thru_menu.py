@@ -9,6 +9,7 @@
         * make your own monster list and have it exported as a JSON file or something.
             * that means yit imports the file as well, so make a directory search system.
 """
+from pathlib import Path
 
 import keyboard
 from sympy import true
@@ -121,9 +122,25 @@ def combat_sim_get_monster_list_thru_menu(
     :return:
     """
 
+    #path_to_monster_list_of_dicts_folder = "monster_list_of_dicts_folder"
 
-    path_to_monster_list_of_dicts_folder = \
-        "monster_list_of_dicts_folder"
+    """
+    the parents[ # ] thing starts at where this is being called
+    thus in this file "combat_sim_get_monster_list_thru_menu.py"
+    and that 3 means we go up by 3
+    so:
+    0
+    C:\...\dunca\Desktop\code_files\0 perssonal\python_projects\shwifty_dnd_repo\src\A_GUI_programs\combat_sim\
+    -->
+    3
+    C:\...\dunca\Desktop\code_files\0 perssonal\python_projects\shwifty_dnd_repo\ 
+    """
+    combat_sim_directory_full_name = Path(__file__).resolve().parents[0]
+
+    path_to_monster_list_of_dicts_folder = (
+        combat_sim_directory_full_name
+        / "monster_list_of_dicts_folder"
+    )
 
     """
     list that contains lists.

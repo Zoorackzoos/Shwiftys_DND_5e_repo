@@ -348,6 +348,10 @@ def combat_sim_cycle_combat(
         show_prints=True,
         tab_amount="\t"
 ):
+    if show_prints:
+        print(tab_amount,"combat_sim_cycle_combat")
+        tab_amount += "\t"
+
     if initiative_rolls_dictionary is None:
         exit("ERROR: combat_sim_cycle_combat: initative_roles_dict is None.")
 

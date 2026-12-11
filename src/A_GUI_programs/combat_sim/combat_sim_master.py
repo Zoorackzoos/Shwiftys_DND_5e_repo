@@ -28,6 +28,7 @@ the goal of this file is to:
 14. ❌ design and implement import and export system that stores monster list of dicts in files in a directory.
 """
 import time
+from pathlib import Path
 
 from A_GUI_programs.combat_sim.combat_sim_cycle_combat import combat_sim_cycle_combat
 from A_GUI_programs.combat_sim.combat_sim_get_monster_list_thru_menu import combat_sim_get_monster_list_thru_menu
@@ -41,24 +42,29 @@ from universal_functions.spreadsheet_stuff.dict_based_database_interpretors.get_
 def ask_to_run_combat_sim_master():
     print("You've ran \"combat_sim_master.py\" . Would you like to continue? (y/n)")
     user_info = input()
-    while user_info not in ["y", "n", "skip_i"]:
+
+    while True:
         if user_info == "y":
             print("running program...")
-            time.sleep(0.5) #just give me some breathing thinking room
+            time.sleep(0.5)
             return None
+
         elif user_info == "n":
             print("exiting program.")
             exit(0)
-        elif user_info == "skip_i":
+
+        elif user_info == "skip_i" or user_info == "FUCK_YOU":
             print("you're skipping the initiative setting with default values.")
             time.sleep(0.5)
             universal_terminal_clear()
             return "skip_i"
+
         else:
             universal_terminal_clear()
             print("You've ran \"combat_sim_master.py\" . Would you like to continue? (y/n)")
             user_info = input("Invalid input. Must be 'y' or 'n'\n")
 
+    #TODO: add a quit here
     print("ERROR: ask_to_run_combat_sim_master: broke out of while user_info loop. shidding pants and returning None.")
     return None
 
@@ -81,8 +87,22 @@ def combat_sim_master():
     }
 
     # fetching the large ahh dictionary
+    """
     combat_sim_cycle_combat_path_to_monsters_csv_file = \
         "../../../sheets/monsters_all_stats_homebrew/monsters_all_stats_homebrew.csv"
+    """
+
+    # Get the repository's root directory.
+    project_root = Path(__file__).resolve().parents[3]
+
+    # Get the CSV file's location.
+    combat_sim_cycle_combat_path_to_monsters_csv_file = (
+            project_root
+            / "sheets"
+            / "monsters_all_stats_homebrew"
+            / "monsters_all_stats_homebrew.csv"
+    )
+
     monsters_all_stats_homebrew_dict = get_dict_from_csv_file(
         path_to_csv_file=combat_sim_cycle_combat_path_to_monsters_csv_file,
         tab_amount=tab_amount
