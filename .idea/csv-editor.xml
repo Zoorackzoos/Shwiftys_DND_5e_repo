@@ -3,6 +3,13 @@
   <component name="CsvFileAttributes">
     <option name="attributeMap">
       <map>
+        <entry key="\built_programs\combat_sim_master\monsters_all_stats_homebrew\monsters_all_stats_homebrew.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\sheets\encounter_feedback\encounter_feedback.csv">
           <value>
             <Attribute>

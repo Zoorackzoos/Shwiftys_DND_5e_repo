@@ -1,3 +1,5 @@
+from sympy import true
+
 from A_GUI_programs.combat_sim.helper_functions.get_damage_and_get_chance_to_hit import get_chance_to_hit, get_damage
 from A_GUI_programs.combat_sim.helper_functions.get_parsed_dict_from_dice_string import get_parsed_dict_from_dice_string
 from universal_functions.enums import markdown_interpreter_related_enums
@@ -59,17 +61,24 @@ def actions_list_print_handler(
         attack_selection_menu_index: int,
         actions_list,
         executed_attack_bool,
-        tab_amount: str):
+        tab_amount: str,
+        show_prints = False
+):
     """
     There's no error handling for a null actions_list here because
     detect_if_NPC_and_display_monster_if_yes does it already.
 
+    :param show_prints:
     :param attack_selection_menu_index:
     :param actions_list:
     :param executed_attack_bool:
     :param tab_amount:
     :return:
     """
+    if show_prints == True:
+        print(tab_amount,actions_list_print_handler)
+        tab_amount += "\t"
+
     temp_action_menu_iterator_index = 0
     action_format_header, action_format_row = _build_action_row_formatter(actions_list)
 

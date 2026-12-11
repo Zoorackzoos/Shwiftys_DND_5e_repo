@@ -162,15 +162,21 @@ def detect_if_NPC_and_display_monster_if_yes(
                                     print(tab_amount,"\t\t ","Either that or the data is null.")
                                     print(tab_amount,"\t\t ","Please examine the spreadsheet.")
                                 else:
-                                    actions_list = ast.literal_eval(
-                                        list_that_contains_dictionaries_that_are_monsters[monster_dict_index][spreadsheet_enums.SpreadsheetKeysEnums.ACTIONS.value]
-                                    )
-                                    actions_list_print_handler(
-                                        attack_selection_menu_index=attack_selection_menu_index,
-                                        actions_list=actions_list,
-                                        executed_attack_bool=executed_attack_bool,
-                                        tab_amount=tab_amount
-                                    )
+                                    try:
+                                        actions_list = ast.literal_eval(
+                                            list_that_contains_dictionaries_that_are_monsters[monster_dict_index][spreadsheet_enums.SpreadsheetKeysEnums.ACTIONS.value]
+                                        )
+                                        actions_list_print_handler(
+                                            attack_selection_menu_index=attack_selection_menu_index,
+                                            actions_list=actions_list,
+                                            executed_attack_bool=executed_attack_bool,
+                                            tab_amount=tab_amount
+                                        )
+                                    except SyntaxError as syntax_error_text:
+                                        print(tab_amount,"\t\t","The system had trouble turning the action data into headers.")
+                                        print(tab_amount,"\t\t","Here is the error")
+                                        print(tab_amount,"\t\t",str(syntax_error_text))
+                                        print(tab_amount,"\t\t","Please check the action data for this monster.")
                             elif performing_damage_bool == True:
                                 print(tab_amount,"\t\t→", "how much damage does", monster_dict["Name"], "take?")
                                 print(tab_amount,"\t\t→", damage_or_heal_integer_that_actually_a_string)
