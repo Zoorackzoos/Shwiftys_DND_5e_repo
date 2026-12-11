@@ -661,7 +661,7 @@ def combat_sim_cycle_combat(
                     default_input_update_combat_sim_cycle_combat_interface()
 
                 if event.name.isdigit():
-                    damage_or_heal_integer_that_actually_a_string += event.name
+                    damage_or_heal_integer_that_actually_a_string += str(event.name)
                     default_input_update_combat_sim_cycle_combat_interface()
 
                 if keyboard.is_pressed("right"):
@@ -671,6 +671,10 @@ def combat_sim_cycle_combat(
                     under the user's decretion.
                     """
                     if performing_damage_bool == True:
+
+                        if damage_or_heal_integer_that_actually_a_string == "":
+                            damage_or_heal_integer_that_actually_a_string = 0
+
                         """
                         list <-- directories <-- keys <-- values :-D
                         """
@@ -687,6 +691,9 @@ def combat_sim_cycle_combat(
                         default_input_update_combat_sim_cycle_combat_interface()
 
                     elif performing_heal_bool == True:
+                        if damage_or_heal_integer_that_actually_a_string == "":
+                            damage_or_heal_integer_that_actually_a_string = 0
+
                         list_that_contains_dictionaries_that_are_monsters[selected_npc_index]["current_hp"] = \
                             (int(list_that_contains_dictionaries_that_are_monsters[selected_npc_index]["current_hp"])
                              +
