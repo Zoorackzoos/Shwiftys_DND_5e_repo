@@ -1,4 +1,5 @@
 import csv
+from pathlib import Path
 
 from universal_functions.display.print_2d_list_that_contains_dictionaries import \
     print_2d_list_that_contains_dictionaries
@@ -22,8 +23,11 @@ def get_dict_from_csv_file(path_to_csv_file, tab_amount="\t"):
     print(tab_amount,"path_to_csv_file = \n", tab_amount, path_to_csv_file)
 
     try:
+        path_to_csv_file = Path(path_to_csv_file)
+        delimiter = "\t" if path_to_csv_file.suffix.lower() == ".tsv" else ","
+
         with open(path_to_csv_file, newline='', encoding='utf-8') as file:
-            reader = csv.DictReader(file)
+            reader = csv.DictReader(file, delimiter=delimiter)
             return list(reader)
     except FileNotFoundError:
         print(tab_amount,"path_to_csv_file = \n",tab_amount, path_to_csv_file)

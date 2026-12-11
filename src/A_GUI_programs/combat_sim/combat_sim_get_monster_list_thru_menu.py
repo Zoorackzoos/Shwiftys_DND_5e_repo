@@ -12,7 +12,6 @@
 from pathlib import Path
 
 import keyboard
-from sympy import true
 
 from A_GUI_programs.combat_sim.combat_sim_user_creates_own_monster_list import combat_sim_user_creates_own_monster_list
 from A_GUI_programs.combat_sim.helper_functions.build_monster_lists_from_folder import build_monster_lists_from_folder

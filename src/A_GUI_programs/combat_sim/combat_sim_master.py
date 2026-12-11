@@ -27,6 +27,7 @@ the goal of this file is to:
 13. ✅ fix bug where if i have multiple monsters of the same type and try to add or take away health it counts for all mosnters of that type.
 14. ❌ design and implement import and export system that stores monster list of dicts in files in a directory.
 """
+import sys
 import time
 from pathlib import Path
 
@@ -92,16 +93,36 @@ def combat_sim_master():
         "../../../sheets/monsters_all_stats_homebrew/monsters_all_stats_homebrew.csv"
     """
 
-    # Get the repository's root directory.
-    project_root = Path(__file__).resolve().parents[3]
-
-    # Get the CSV file's location.
-    combat_sim_cycle_combat_path_to_monsters_csv_file = (
+    # Locate the monster database.
+    # When running as a PyInstaller EXE, the database folder sits beside the EXE.
+    # When running from source, the database stays in the repository's sheets folder.
+    if getattr(sys, "frozen", False):
+        application_directory = Path(sys.executable).resolve().parent
+        database_directory = application_directory / "monsters_all_stats_homebrew"
+    else:
+        project_root = Path(__file__).resolve().parents[3]
+        database_directory = (
             project_root
             / "sheets"
             / "monsters_all_stats_homebrew"
-            / "monsters_all_stats_homebrew.csv"
+        )
+
+    # Prefer CSV, but use TSV if the CSV is unavailable.
+    database_candidates = [
+        database_directory / "monsters_all_stats_homebrew.csv",
+        database_directory / "monsters_all_stats_homebrew.tsv",
+    ]
+    combat_sim_cycle_combat_path_to_monsters_csv_file = next(
+        (path for path in database_candidates if path.is_file()),
+        None
     )
+
+    if combat_sim_cycle_combat_path_to_monsters_csv_file is None:
+        print("ERROR: Could not find the monster database.")
+        print("Expected this folder:")
+        print(f"    {database_directory}")
+        print("It must contain monsters_all_stats_homebrew.csv or .tsv.")
+        raise SystemExit(1)
 
     monsters_all_stats_homebrew_dict = get_dict_from_csv_file(
         path_to_csv_file=combat_sim_cycle_combat_path_to_monsters_csv_file,

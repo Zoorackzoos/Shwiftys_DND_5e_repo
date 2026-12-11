@@ -5,7 +5,6 @@ i did this in sophomore year of high school dawg i can't fumble this bad.
 import time
 from copy import deepcopy
 
-from coverage.data import sorted_lines
 
 from A_GUI_programs.combat_sim.helper_functions.get_minus_minus_and_plus_plus_available_initiative_rolls_dictionary import \
     get_minus_minus_and_plus_plus_available_initiative_rolls_list

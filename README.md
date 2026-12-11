@@ -69,4 +69,11 @@ so that has me thinking we just have it one way. just .tsv.
 ```
 technically i discontinued the whole prediction of difficulty encounters feature but if i were want to start it again i would need data to create the algorithm with. 
 Currently the one i have was vibe coded by Codex and it says it got the idea from teh wizards of the coast algorithm from their book.
-Idk if it's having a clanker moment and i don't care to find out :-/ 
+Idk if it's having a clanker moment and i don't care to find out :-/
+
+## Running the D&D combat simulator
+
+See [the user guide](docs/user_guide.md) for Python setup, running the simulator, and using the prebuilt EXE.
+
+For a developer setup, run `python setup_dependencies.py` from the repository root.
+Then launch with `run_combat_sim.bat` or build with `.venv\\Scripts\\python.exe build_exe.py`.
