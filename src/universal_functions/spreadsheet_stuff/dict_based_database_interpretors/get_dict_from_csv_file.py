@@ -1,8 +1,7 @@
 import csv
 
-from src.universal_functions.display.print_2d_list_that_contains_dictionaries import \
+from universal_functions.display.print_2d_list_that_contains_dictionaries import \
     print_2d_list_that_contains_dictionaries
-
 
 def get_dict_from_csv_file(path_to_csv_file, tab_amount="\t"):
     """

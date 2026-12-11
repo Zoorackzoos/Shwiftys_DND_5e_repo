@@ -1,6 +1,6 @@
-from src.universal_functions.display.print_2d_list_that_contains_dictionaries import \
+from universal_functions.display.print_2d_list_that_contains_dictionaries import \
     print_2d_list_that_contains_dictionaries
-from src.universal_functions.spreadsheet_stuff.dict_based_database_interpretors.get_dict_from_csv_file import get_dict_from_csv_file
+from universal_functions.spreadsheet_stuff.dict_based_database_interpretors.get_dict_from_csv_file import get_dict_from_csv_file
 
 
 def get_rows_from_dict_on_param_type_and_string(spreadsheet_monsters_dict_in_question, param_type, string, tab_amount="\t"):

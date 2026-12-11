@@ -41,7 +41,7 @@ from universal_functions.spreadsheet_stuff.dict_based_database_interpretors.get_
 def ask_to_run_combat_sim_master():
     print("You've ran \"combat_sim_master.py\" . Would you like to continue? (y/n)")
     user_info = input()
-    while user_info != ["y", "n", "skip_i"]:
+    while user_info not in ["y", "n", "skip_i"]:
         if user_info == "y":
             print("running program...")
             time.sleep(0.5) #just give me some breathing thinking room
@@ -49,7 +49,7 @@ def ask_to_run_combat_sim_master():
         elif user_info == "n":
             print("exiting program.")
             exit(0)
-        elif user_info == "skip_i" or "FUCK_YOU":
+        elif user_info == "skip_i":
             print("you're skipping the initiative setting with default values.")
             time.sleep(0.5)
             universal_terminal_clear()

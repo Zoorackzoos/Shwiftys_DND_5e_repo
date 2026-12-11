@@ -1,3 +1,6 @@
+# how to compile python programs
+
+## how to compile the technodrome elevator minigame
 Here's the PyInstaller command targeting that output folder:
 
 ```powershell
@@ -43,3 +46,9 @@ pyinstaller --onefile --distpath "C:\Users\dunca\Desktop\code_files\0 perssonal\
 - `--console` vs `--windowed` — PyInstaller defaults to `--console` (keeps a terminal window open, which you want for your keyboard/`msvcrt`-driven games so you can see output). `--windowed` hides the console entirely — don't use that one for these, since your minigames rely on visible terminal text.
 
 **One more thing to watch for once you actually test-run this:** PyInstaller also generates a `build/` folder and a `.spec` file alongside wherever you ran the command — those are intermediate/config files, not something you need to keep or distribute, only the `.exe` in `built_programs` matters. Safe to `.gitignore` `build/` and `*.spec` if you don't want them cluttering your repo.
+
+## combat simulator compile command
+```bash
+cd "C:\Users\dunca\Desktop\code_files\0 perssonal\python_projects\shwifty_dnd_repo\src"
+pyinstaller --onefile --distpath "C:\Users\dunca\Desktop\code_files\0 perssonal\python_projects\shwifty_dnd_repo\built_programs" A_GUI_programs/combat_sim/combat_sim_master.py
+```
